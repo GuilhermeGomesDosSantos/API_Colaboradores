@@ -1,5 +1,6 @@
 package br.com.guilhermesantos.API_CRUD.Entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -39,12 +40,19 @@ public class Colaborador {
     @NotBlank(message = "The modalidadeTrabalho field is can't be null")
     String modalidadeTrabalho;
     @NotNull(message = "The dataAdmissao field is can't be null")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataAdmissao;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataDesligamento;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataInicioFerias;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataRetornoFerias;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataInicioAfastamento;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDate dataRetornoAfastamento;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     LocalDateTime dataRegistro;
     LocalDateTime dataModificacao;
     @NotBlank(message = "The status field is can't be null")
