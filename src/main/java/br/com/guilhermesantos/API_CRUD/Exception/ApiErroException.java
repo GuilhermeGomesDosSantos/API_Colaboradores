@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -39,5 +40,10 @@ public class ApiErroException {
     private ResponseEntity<DtoApiErrorException> error_400_DateTimeParseException(HttpMessageNotReadableException exception){
         System.out.println(exception);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new DtoApiErrorException(LocalDateTime.now(), HttpStatus.BAD_REQUEST, HttpStatus.BAD_REQUEST.getReasonPhrase(), "Formato de data inválido. Utilize o formato de data como: yyyy-MM-dd"));
+    }
+
+    @ExceptionHandler(NoSuchElementException.class)
+    private ResponseEntity<DtoApiErrorException> error_500_noSuchElement(NoSuchElementException exception){
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new DtoApiErrorException(LocalDateTime.now(), HttpStatus.INTERNAL_SERVER_ERROR, HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(), "O ID informado não existe na base"));
     }
 }

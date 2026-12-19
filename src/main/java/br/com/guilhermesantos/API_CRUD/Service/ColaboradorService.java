@@ -3,11 +3,11 @@ package br.com.guilhermesantos.API_CRUD.Service;
 import br.com.guilhermesantos.API_CRUD.Entity.Colaborador;
 import br.com.guilhermesantos.API_CRUD.Repository.RepositoryColaborador;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -89,5 +89,15 @@ public class ColaboradorService {
         }
 
         return  repositoryColaborador.save(novoColaborador);
+    }
+
+    public Colaborador buscarColaboradorId(Long id){
+        Optional<Colaborador> buscaColaborador = repositoryColaborador.findById(id);
+        return buscaColaborador.get();
+    }
+
+    public Page<Colaborador> buscarTodosColaboradores(Pageable pageable){
+        Page<Colaborador> listaColaboradores = repositoryColaborador.findAll(pageable);
+        return listaColaboradores;
     }
 }
